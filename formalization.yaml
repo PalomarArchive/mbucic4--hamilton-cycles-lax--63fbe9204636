@@ -19,11 +19,22 @@ sources:
       Its contents cannot be checked independently from this repository.
       The Lean proof combines the earlier two sampling regimes with the later
       description of fixed paths. The main statement is the same in both versions.
+  - title: Hamilton cycles in Cayley graphs of polylogarithmic degree
+    authors: [Domagoj Bradač, Matija Bucić, Micha Christoph, Zach Hunter, Oliver Janzer, Alp Müyesser]
+    type: paper
+    id: "https://github.com/shengtongz/lovasz-opus/blob/ee0085ddec79996279c7b52044659032e5cf8431/docs/Polylog_Cayley.pdf"
+    location: Theorem 1.1
+    relationship: adapts
+    note: >-
+      Theorem 1.1 gives a Hamilton cycle in every sufficiently large connected
+      Cayley graph of degree at least C (log n)^13 / log log n. The present
+      theorem extends this result to all finite connected vertex-transitive
+      graphs and replaces the degree bound by an absolute constant.
   - title: "A Proof of Chvátal's Toughness Conjecture"
     authors: [Guantao Chen, Frederic Folz, Songling Shan]
     type: paper
     id: "https://arxiv.org/abs/2612.22466v1"
-    relationship: adapts
+    relationship: background
     note: >-
       The manuscript credits the switch construction, the reduction of a short
       cycle to a switch and the grouping of switches by pairing exits to this
@@ -38,6 +49,14 @@ sources:
       The Lean proof does not assume this bound.
 
 related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-09-26-000003&version=1"
+    relationship: adapts
+    note: >-
+      Shengtong Zhang’s Palomar entry proves the earlier Cayley graph theorem
+      as Lovasz.hamiltonian_of_polylog_degree. The present result extends
+      that theorem to connected vertex-transitive graphs above an absolute
+      degree threshold. The Lean proof uses Mathlib and does not import
+      the earlier formalization.
   - id: "https://github.com/mbucic4/hamilton-cycles-lax/tree/4bf40357f5bed782fe7aba216fce86cff2e90601"
     relationship: other
     note: >-
