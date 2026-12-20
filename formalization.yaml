@@ -1,0 +1,115 @@
+version: "v0.4"
+project:
+  name: Hamilton cycles in vertex-transitive graphs of large degree
+  description: >-
+    We give a proof that there exists $D>0$ such that every finite connected vertex-transitive graph of degree at least $D$ has a Hamilton cycle.
+  authors: [Matija Bucic]
+  responsible_maintainers: [Matija Bucic]
+  license: Apache-2.0
+
+sources:
+  - title: Hamilton cycles in vertex-transitive graphs of large degree
+    type: paper
+    relationship: formalizes
+    id: "Working draft, SHA-256 a6be0048137ff839c6f268aa0179174c4b3e1c1701c18f8168173c758deb3261"
+    location: "Main theorem (LaTeX label main)"
+    note: >-
+      The supplied working draft has a blank author line and no public identifier.
+      Matija Bucic credits Astra 6.3 with finding the mathematical proof.
+      Its contents cannot be checked independently from this repository.
+      The Lean proof combines the earlier two sampling regimes with the later
+      description of fixed paths. The main statement is the same in both versions.
+  - title: "A Proof of Chvátal's Toughness Conjecture"
+    authors: [Guantao Chen, Frederic Folz, Songling Shan]
+    type: paper
+    id: "https://arxiv.org/abs/2612.22466v1"
+    relationship: adapts
+    note: >-
+      The manuscript credits the switch construction, the reduction of a short
+      cycle to a switch and the grouping of switches by pairing exits to this
+      paper. The formalization proves the switch facts it uses.
+  - title: Linear circumference in vertex-transitive graphs
+    authors: [Jie Ma, Ziyuan Zhao]
+    type: paper
+    id: "https://arxiv.org/abs/2610.02053"
+    relationship: background
+    note: >-
+      The manuscript discusses the near-spanning cycle bound as motivation.
+      The Lean proof does not assume this bound.
+
+related_formalizations:
+  - id: "https://github.com/mbucic4/hamilton-cycles-lax/tree/4bf40357f5bed782fe7aba216fce86cff2e90601"
+    relationship: other
+    note: >-
+      The Lax presentation (lax-983985) and this project share the same Lean
+      development. Lax uses Lean 4.33 and separates the statements from their
+      proofs. Here the full proof is included in Lean 4.36 with a single
+      Comparator target and an explicit positive threshold.
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C45, 05C25]
+
+status:
+  scope: >-
+    The main existence theorem for all finite connected vertex-transitive
+    simple graphs of sufficiently large degree. No numerical threshold is given.
+    The later single sampling argument for all orders is outside this scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: HamiltonCycles.hamilton_cycles_of_large_degree
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      tool_setup: >-
+        Astra 6.3 found the mathematical proof, according to the maintainer.
+    - method: agent
+      tool_setup: >-
+        An AI agent helped simplify the mathematical argument across successive
+        manuscript drafts. Its exact model version is unrecorded here.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex developed the Lean proofs from the supplied drafts, filled in
+        intermediate arguments, ran Lean and inspected the dependencies of
+        the main theorem. The exact model versions for earlier work are unrecorded.
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: >-
+        Codex organized the Lean 4.36 source into modules for Palomar, stated
+        and proved the positive-threshold formulation, and prepared the metadata.
+  notes: >-
+    Matija Bucic directed the formalization, provided the manuscript revisions,
+    specified the abstract and takes responsibility for the submission.
+
+fidelity:
+  divergences: >-
+    The theorem agrees with the manuscript. The proof uses sequential sampling
+    in one range and joint sampling in the other. It does not verify the later
+    single-regime construction. The README details the quantitative choices.
+review:
+  status: unchecked
+  notes: >-
+    The development was checked with Lean and its main theorem audited for
+    axioms. No independent human review of the formalization is claimed.
+alignment:
+  namespace: HamiltonCycles
+  statements:
+    - source: Main theorem of the working draft
+      lean: HamiltonCycles.hamilton_cycles_of_large_degree
+      module: Solution
+      status: proved
+      note: >-
+        Vertex transitivity implies regularity. A lower bound on the size
+        of every neighbour set is a lower bound on the common degree.
+        The threshold is increased by one to ensure positivity.
